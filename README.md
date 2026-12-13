@@ -22,13 +22,15 @@ RGBX-R1 helps multimodal large language models locate targets across RGB, therma
 
 RGBX-R1 builds **Visual Modality Chain-of-Thought (VM-CoT)** supervision with an **Understand–Associate–Validate** strategy. The model first identifies the target in RGB, then associates it with evidence in the X modality, and finally validates its location across the search images. Training starts with VM-CoT-supervised **Cold-Start SFT** and continues with GRPO-based **Spatio-Temporal RFT**, using the **MuST** reward to reinforce modality understanding and localization.
 
-![RGBX-R1 framework showing dataset construction, VM-CoT generation, cold-start SFT, and spatio-temporal RFT](assets/figure-2.png)
+<p align="center">
+  <img src="assets/figure-2.png" width="680" alt="RGBX-R1 framework">
+</p>
+<p align="center"><em>Figure 2 · Overview of the RGBX-R1 framework.</em></p>
 
-*Figure 2 · Overview of the RGBX-R1 framework.*
-
-![RGBX-R1-7B reasoning and predicted boxes for thermal infrared, event, and depth examples](assets/figure-5.png)
-
-*Figure 5 · RGBX-R1-7B examples across thermal infrared, event, and depth. Green marks the reference target, orange marks ground truth, and purple marks the prediction.*
+<p align="center">
+  <img src="assets/figure-5.png" width="680" alt="RGBX-R1-7B reasoning examples">
+</p>
+<p align="center"><em>Figure 5 · RGBX-R1-7B reasoning examples.</em></p>
 
 ## Citation
 
