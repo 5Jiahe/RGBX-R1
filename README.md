@@ -1,12 +1,24 @@
 <h1 align="center">RGBX-R1</h1>
 
-**Visual Modality CoT Guided Reinforcement Learning for Multimodal Grounding**
+<p align="center">
+  <strong>Visual Modality CoT Guided Reinforcement Learning for Multimodal Grounding</strong>
+</p>
 
-![AAAI 2027](https://img.shields.io/badge/AAAI-2027-2072b8)
-[![arXiv: 2602.00504](https://img.shields.io/badge/arXiv-2602.00504-b31b1b)](https://arxiv.org/abs/2602.00504)
-![Dataset: RGBX-Grounding](https://img.shields.io/badge/Dataset-RGBX--Grounding-2ea44f)
+<p align="center">
+  <img src="https://img.shields.io/badge/AAAI-2027-2072b8" alt="AAAI 2027">
+  <a href="https://arxiv.org/abs/2602.00504">
+    <img src="https://img.shields.io/badge/arXiv-2602.00504-b31b1b" alt="arXiv 2602.00504">
+  </a>
+  <img src="https://img.shields.io/badge/Dataset-RGBX--Grounding-2ea44f" alt="RGBX-Grounding Dataset">
+</p>
 
-Jiahe Wu, Bing Cao, Dongdong Li, and Pengfei Zhu
+<p align="center">
+  Jiahe Wu, Bing Cao<sup>*</sup>, Dongdong Li, and Pengfei Zhu<sup>*</sup>
+</p>
+
+<p align="center">
+  <em>* Corresponding authors</em>
+</p>
 
 ## Overview
 
