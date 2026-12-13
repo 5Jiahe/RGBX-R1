@@ -12,10 +12,6 @@
   Jiahe Wu, Bing Cao<sup>*</sup>, Dongdong Li, and Pengfei Zhu<sup>*</sup>
 </p>
 
-<p align="center">
-  <em>* Corresponding authors</em>
-</p>
-
 ## Overview
 
 RGBX-R1 helps multimodal large language models locate targets across RGB, thermal infrared, depth, and event images. Given paired RGB and X reference images, the model follows the same target across a sequence of search images and predicts one bounding box per image. **RGBX-Grounding** evaluates this task using samples built from five RGB-X tracking datasets. Training starts with VM-CoT-supervised **Cold-Start SFT** and continues with GRPO-based **Spatio-Temporal RFT**, using the **MuST** reward to reinforce modality understanding and localization.
