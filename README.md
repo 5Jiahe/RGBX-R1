@@ -1,8 +1,4 @@
-<h1 align="center">RGBX-R1</h1>
-
-<p align="center">
-  <strong>Visual Modality CoT Guided Reinforcement Learning for Multimodal Grounding</strong>
-</p>
+<h1 align="center">RGBX-R1: Visual Modality CoT Guided Reinforcement Learning for Multimodal Grounding</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/AAAI-2027-2072b8" alt="AAAI 2027">
