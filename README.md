@@ -27,9 +27,9 @@ RGBX-R1 builds **Visual Modality Chain-of-Thought (VM-CoT)** supervision with an
 <p align="center"><em>Figure 5 · RGBX-R1-7B reasoning examples.</em></p>
 
 
-## Code
 
-### Setup
+
+## Setup
 
 Use Python 3.10+ with CUDA-enabled PyTorch and torchvision.
 
@@ -37,7 +37,7 @@ Use Python 3.10+ with CUDA-enabled PyTorch and torchvision.
 pip install -r requirements.txt
 ```
 
-### Data and models
+## Data and models
 
 We thank the teams behind [LasHeR](https://github.com/BUGPLEASEOUT/LasHeR), [RGBT234](https://github.com/mmic-lcl/Datasets-and-benchmark-code/blob/main/index.html), [DepthTrack](https://github.com/xiaozai/DeT), [VOT-RGBD2022](https://github.com/votchallenge/toolkit/blob/master/vot/stack/vot2022/rgbd.yaml), and [VisEvent](https://github.com/wangxiao5791509/VisEvent_SOT_Benchmark) for releasing the datasets used to build **RGBX-Grounding**.
 
@@ -53,7 +53,7 @@ Configure paths through environment variables or use the defaults in `run.sh`.
 
 Each annotation file contains a JSON array of samples with `name`, `data_source`, `path`, and `groundtruth`. The `path` list starts with the RGB-X template pair, followed by one to three search pairs. Use relative paths with frame numbers. Each image has a corresponding `[x, y, width, height]` box in original-image pixels. Training annotations store VM-CoT text in `process`.
 
-### VM-CoT generation (optional)
+## VM-CoT generation
 
 The default local backend uses local model, Qwen2.5-VL-32B-Instruct, to describe the target, associate cues across modalities, and verify its location in the search images.
 
@@ -65,11 +65,11 @@ Generation reads `GRPO_DATA` by default and saves complete annotations to `data/
 
 You can also generate VM-CoT with an API-hosted vision model. Implement `call_api` in `generation/backends.py` to return `(text, truncated)`, then run `bash run.sh generate --backend api`.
 
-### Training
+## Training
 
 Run the stages in order. Training uses 8 GPUs by default. If you use the generated annotations for CS-SFT, export `SFT_DATA=data/vm_cot.json` before running both stages.
 
-#### Stage 1 · CS-SFT
+### Stage 1 · CS-SFT
 
 CS-SFT trains a LoRA adapter on reasoning and direct localization examples. Reasoning examples include a `<think>` section. Both formats place the predicted boxes in `<answer>`. When the modality is unknown, the response begins with `<modality>`.
 
@@ -77,7 +77,7 @@ CS-SFT trains a LoRA adapter on reasoning and direct localization examples. Reas
 bash run.sh CS-SFT runs/cs-sft
 ```
 
-#### Stage 2 · ST-RFT
+### Stage 2 · ST-RFT
 
 ST-RFT loads the final CS-SFT adapter and uses GRPO to sample and score multiple responses per prompt. The rewards cover spatial accuracy, modality identification and reasoning, and response format. Keep the CS-SFT annotation file available for adapter validation.
 
@@ -87,7 +87,7 @@ bash run.sh ST-RFT runs/st-rft
 
 To resume ST-RFT, use `bash run.sh resume-ST-RFT runs/st-rft`.
 
-### Evaluation
+## Evaluation
 
 The default mode, `m_k_wo_cot`, supplies the modality and requests boxes directly. Set `EVAL_MODE` to `m_k` for reasoning, `m_u` for unknown-modality reasoning, or `m_u_wo_cot` for direct localization with an unknown modality. Set `LASHER_ROOT` if LaSHeR templates are stored separately.
 
