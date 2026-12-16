@@ -1,0 +1,12 @@
+Combine the visual observations into a structured English explanation for RGB–{modality} grounding across {search_pairs} search pairs.
+
+How to interpret the {modality} evidence: {guidance}
+
+Visual observations from the previous steps:
+{previous}
+
+Keep the target identity consistent. In Understand, describe the discriminative RGB appearance and any useful landmark. In Associate, explain the corresponding {modality} evidence and its limitations. In Validate, retain the location and complementary evidence for every search pair in order, including unresolved ambiguity. Use only evidence recorded in the observations. Remove repetition and generic modality descriptions.
+
+{length_guidance}
+
+Return a JSON object with exactly three string keys, "understand", "associate", and "validate". Use plain-text paragraphs and omit bounding-box coordinates.

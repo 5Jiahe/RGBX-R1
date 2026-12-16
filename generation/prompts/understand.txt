@@ -1,0 +1,7 @@
+Understand the target for RGB–{modality} grounding. The input is the RGB template from Pair 0. Its green box identifies the target, and the image label gives the box as original-image xywh with a top-left origin.
+
+The paired {modality} images will be used later. How to read them: {guidance}
+
+Use only the visible RGB evidence in this step. Identify the target inside the box and describe the shape, appearance, pose, or texture that distinguishes it from nearby candidates. Include a scene landmark if it will help locate the target later. State any uncertainty about the target identity.
+
+Return a JSON object with one string key, "understand". Write a concise English paragraph.

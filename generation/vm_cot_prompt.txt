@@ -1,0 +1,13 @@
+Write an English visual explanation for locating the same target in a sequence of aligned RGB and {modality} image pairs. Pair 0 contains the RGB and X templates. Each template is marked with a green box, and its image label gives the box as [x, y, width, height] in original-image pixels with a top-left origin. Use the green box on the displayed image as the spatial reference. Each of the following {search_pairs} search pairs contains RGB first and {modality} second.
+
+How to read the X images: {guidance}
+
+Follow Understand → Associate → Validate. Carry the same target identity through all three steps.
+
+1. Understand. Use the RGB template to identify the object inside the box. Describe the visible shape, appearance, pose, or texture that distinguishes it from nearby candidates. Include a scene landmark only if it will help locate the target later.
+2. Associate. Match the target across the RGB and X templates. Explain what the observed X pixels or edges tell you about this particular target. Identify a cue you can follow into the search pairs and note when that cue may become unreliable.
+3. Validate. Cover each numbered search pair in temporal order. State the likely region relative to a visible landmark or nearby object and give the evidence that best supports it. Use the second modality to corroborate the location or compensate for a visible weakness in the first. If the evidence is inconclusive, describe the ambiguity, occlusion, or loss of the target.
+
+{length_guidance} Describe each cue where it is useful and refer back to it as needed. Avoid repetition, generic modality summaries, invented details, and bounding-box coordinates in the output.
+
+Return only a JSON object with exactly three keys: "understand", "associate", and "validate". Each value is a plain-text paragraph. Use no XML tags or Markdown.

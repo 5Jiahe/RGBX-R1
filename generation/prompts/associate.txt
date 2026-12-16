@@ -1,0 +1,10 @@
+Associate the target across the RGB and {modality} templates from Pair 0. Both templates have a green target box. The image labels give the reference boxes as original-image xywh with a top-left origin.
+
+How to read the {modality} image: {guidance}
+
+Previous visual observations:
+{previous}
+
+Use the RGB description and the two template boxes to establish which {modality} pixels or edges correspond to the target. Explain what those observations tell you about this target. Identify a cue that can be carried into the search pairs and describe when it may become unreliable. Resolve any ambiguity in the previous observations using the template evidence.
+
+Return a JSON object with one string key, "associate". Write an English paragraph of at most 200 words.

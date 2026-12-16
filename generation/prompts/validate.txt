@@ -1,0 +1,10 @@
+Validate the target across {search_pairs} search pairs in temporal order. Pair 0 contains the boxed RGB and {modality} templates. Each following pair contains an RGB image and the corresponding {modality} image.
+
+How to read the {modality} images: {guidance}
+
+Previous visual observations:
+{previous}
+
+Use the template identity and cross-modal cues to locate the target in each numbered search pair. Name a likely region relative to a visible landmark or nearby object and give the evidence that supports it. Describe how the second modality corroborates the location or compensates for a visible weakness in the first. If the views support different locations, describe each view. If the evidence is inconclusive, describe the ambiguity, occlusion, or loss of the target.
+
+Return a JSON object with one string key, "validate". Use English location descriptions and omit box coordinates. Aim for at most 400 words.
